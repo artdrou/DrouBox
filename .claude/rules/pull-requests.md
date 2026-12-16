@@ -7,8 +7,11 @@
   - more than 25 files changed, tests not counted;
   - more than 500 changed lines, pure moves aside (say so in the body);
   - commits in more than one Conventional Commit scope.
-- Check with `git diff --stat origin/main...HEAD` before drafting.
-- One PR is merged before the next branch starts from `main`.
+- Check with `git diff --stat origin/<base>...HEAD` before drafting.
+- The base is the feature's staging branch, or `main` for the
+  staging branch's final PR and for work outside any feature.
+- Per base, one PR is merged before the next branch starts from it.
+  Features on different staging branches may run in parallel.
 - A change that needs new drouAudioLib code waits until that code is
   merged and tagged there; DrouBox pins the tag.
 

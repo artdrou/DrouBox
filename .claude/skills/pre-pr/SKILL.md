@@ -5,16 +5,18 @@ description: Run every check a DrouBox branch needs before its pull request - si
 
 # Pre-PR
 
-Run on the branch, against `origin/main`. Stop at the first hard
+Run on the branch, against its base: the feature's staging branch
+`feature/<name>` it started from, or `main` for a staging branch's
+final PR and for work outside any feature. Stop at the first hard
 failure, fix it, and run that step again.
 
 ## 1. Scope and size
 
 ```bash
 git fetch origin -q
-git diff --stat origin/main...HEAD
+git diff --stat origin/<base>...HEAD
 git diff --stat
-git log --format=%s origin/main..HEAD
+git log --format=%s origin/<base>..HEAD
 ```
 
 Warn, and propose a split, when there are more than 25 files (tests not
@@ -38,6 +40,16 @@ From clean build directories, per `.claude/rules/testing.md`:
 2. Firmware build, when `lib/`, `firmware/` or a `CMakeLists.txt`
    changed and libDaisy and DaisySP are checked out. If they are not,
    say so in the PR's Testing; do not claim the firmware builds.
+
+## Final PR of a feature
+
+When the branch is `feature/<name>` and the base is `main`, also run CI
+by hand and wait for it to pass before drafting:
+
+```bash
+gh workflow run Tests --ref feature/<name>
+gh run watch $(gh run list --workflow Tests --branch feature/<name> --limit 1 --json databaseId -q '.[0].databaseId') --exit-status
+```
 
 ## 4. Review agents
 
@@ -65,4 +77,4 @@ user.
 ## Never
 
 - Push or open the PR here. The PR is opened after the user approves
-  the text and pushes.
+  the text and pushes. It targets the base found above.
