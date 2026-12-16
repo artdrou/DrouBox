@@ -210,20 +210,12 @@ This is wired to holding FS1 for 3 seconds in all firmwares.
 
 ## Continuous Integration
 
-Add `.github/workflows/test.yml` to run the host test suite on every push:
+`.github/workflows/tests.yml` runs the host test suite on `main` every
+Monday, and by hand:
 
-```yaml
-name: Tests
-on: [push, pull_request]
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Configure
-        run: cmake -B build-tests -DBUILD_TESTS=ON
-      - name: Build
-        run: cmake --build build-tests -j4
-      - name: Test
-        run: ctest --test-dir build-tests -V
+```bash
+gh workflow run Tests --ref <branch>
 ```
+
+It does not run on every push or PR, to save Actions minutes. Run the
+host tests locally before each PR instead.
