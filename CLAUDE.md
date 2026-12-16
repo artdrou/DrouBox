@@ -14,7 +14,7 @@ DrouBox/
 ├── cmake/
 │   └── arm-none-eabi.cmake   ← ARM Cortex-M7 toolchain file
 ├── .github/workflows/
-│   └── tests.yml             ← CI: host DSP tests on push
+│   └── tests.yml             ← CI: host DSP tests, weekly and on demand
 ├── lib/                      ← shared library (all reusable code)
 │   ├── CMakeLists.txt
 │   ├── include/

@@ -1,9 +1,11 @@
 name: Tests
 
+# Weekly, and by hand from the Actions tab, to save Actions minutes.
+# Every PR runs the host tests locally first (/pre-pr).
 on:
-  push:
-    branches: [main, dev]
-  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"   # Mondays, 06:00 UTC
+  workflow_dispatch:
 
 jobs:
   unit-tests:
