@@ -146,3 +146,8 @@ State: `effectActive` (bypass), `controlsActive` (whether this effect owns contr
 ../libDaisy/    Daisy Seed HAL (Electro-Smith)
 ../DaisySP/     Audio DSP primitives (Electro-Smith)
 ```
+
+## Working here
+
+Build and test commands: `.claude/rules/testing.md`. Git and commit
+rules: `.claude/rules/git.md`. Before a PR: `/pre-pr`.
