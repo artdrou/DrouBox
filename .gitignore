@@ -48,3 +48,6 @@ __pycache__/
 
 # Claude session memory (local notes, not project code)
 memory/
+
+# Claude Code: personal settings only; the rest of .claude/ is shared
+.claude/settings.local.json
