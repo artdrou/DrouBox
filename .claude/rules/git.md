@@ -26,14 +26,28 @@ Claude commits locally. The user pushes, merges and publishes.
 
 ## Creating a branch
 
-A branch must never track `origin/main`: Fork would push to `main`.
-The `/new-branch` skill creates one correctly.
+A branch must never track `origin/main` or its staging branch: Fork
+would push to it. The `/new-branch` skill creates one correctly.
+
+## Staging branches
+
+- Each feature gets a staging branch `feature/<name>`, e.g.
+  `feature/integration`. It is created from `origin/main` like any
+  branch.
+- The feature's move, fix, test, perf and feat branches start from
+  `origin/feature/<name>`, and their PRs target it.
+- When the feature is done, one PR merges `feature/<name>` into
+  `main`. Before opening it, run CI by hand and wait for it to pass:
+  `gh workflow run Tests --ref feature/<name>`.
+- Work outside any feature (CI, Claude config, repo chores) starts
+  from `origin/main` and targets `main`.
 
 ## Branch names
 
 `<type>/<subject>`, e.g. `feat/use-drouaudiolib`, `fix/delay-lfo-rate`.
 `<type>` is a Conventional Commit type: `feat`, `fix`, `refactor`,
 `perf`, `test`, `docs`, `chore`, `ci`, `build`, `style`.
+Staging branches are the one exception: `feature/<name>`.
 
 ## Commit messages
 
